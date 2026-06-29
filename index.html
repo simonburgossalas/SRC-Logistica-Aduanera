@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SRC Logística Aduanera S.A.C - Soluciones Integrales</title>
+<meta content="Agencia de aduana y logística internacional líder en Perú. Servicios de transporte aéreo, marítimo y terrestre." name="description"/>
+<!-- CSS & Fonts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-error-container": "#93000a",
+                "on-background": "#191c1e",
+                "primary-fixed-dim": "#b4c5ff",
+                "secondary-fixed-dim": "#ffb596",
+                "inverse-on-surface": "#eff1f3",
+                "primary": "#002975",
+                "tertiary": "#213145",
+                "surface-container": "#eceef0",
+                "on-primary-fixed-variant": "#033ea6",
+                "surface-bright": "#f7f9fb",
+                "on-surface-variant": "#434653",
+                "surface-container-highest": "#e0e3e5",
+                "secondary-fixed": "#ffdbcd",
+                "error": "#ba1a1a",
+                "on-primary-fixed": "#00174b",
+                "surface-tint": "#2d58bf",
+                "surface-variant": "#e0e3e5",
+                "tertiary-fixed-dim": "#b7c8e1",
+                "secondary-container": "#fe6500",
+                "on-primary": "#ffffff",
+                "primary-container": "#003da5",
+                "on-secondary-container": "#541d00",
+                "surface": "#f7f9fb",
+                "outline-variant": "#c4c6d5",
+                "on-tertiary-container": "#a5b5ce",
+                "tertiary-container": "#37475c",
+                "on-secondary-fixed": "#360f00",
+                "on-error": "#ffffff",
+                "surface-container-high": "#e6e8ea",
+                "on-secondary": "#ffffff",
+                "inverse-surface": "#2d3133",
+                "background": "#f7f9fb",
+                "tertiary-fixed": "#d3e4fe",
+                "surface-container-low": "#f2f4f6",
+                "on-tertiary-fixed-variant": "#38485d",
+                "on-tertiary": "#ffffff",
+                "outline": "#747684",
+                "on-primary-container": "#98b1ff",
+                "surface-dim": "#d8dadc",
+                "on-surface": "#191c1e",
+                "inverse-primary": "#b4c5ff",
+                "on-tertiary-fixed": "#0b1c30",
+                "secondary": "#a33e00",
+                "primary-fixed": "#dbe1ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "base": "8px",
+                "md": "24px",
+                "lg": "48px",
+                "xl": "80px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "xs": "4px",
+                "margin-desktop": "64px",
+                "sm": "12px"
+            },
+            "fontFamily": {
+                "code-sm": ["Inter"],
+                "headline-md": ["Poppins"],
+                "headline-lg": ["Poppins"],
+                "label-sm": ["Inter"],
+                "headline-lg-mobile": ["Poppins"],
+                "display-lg": ["Poppins"],
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                "code-sm": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "label-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"} ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .active-nav {
+            color: #002975 !important;
+            font-weight: 700;
+            border-bottom: 2px solid #fe6500;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: staggerIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes staggerIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .service-card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #FF6600 !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Header Section -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest shadow-sm transition-all duration-500" id="header">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between">
+<a class="flex items-center gap-3" href="#inicio">
+<img alt="SRC LOGÍSTICA ADUANERA" class="h-12 md:h-16 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0-cxLnEbr09P2qtwlTgzITg75uShO1bpC7zOGfQcSKiM5gYxQ3NBYwwlP3etCwRoGf9wzroNyDhSdPhLD4Fm7OqWBNYTJAq2ow1_l_-GZLG9GDLwxUbJAKFsqa_UDD7c2uaJ_zM87nIYOAUTwRKwQjnkDl9bQEIfOoGNpZF2WY9gZUgnMzG10y5Qt2ppk2tFet2tlNgFIuj-Xkm5es2JoJeERwomBj-19u1dxTkO1BMW7RMEzxmRQ4aoAxCcV0cJA902O-yn5-Hvr"/>
+</a>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="nav-link font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#inicio">Inicio</a>
+<a class="nav-link font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#servicios">Servicios</a>
+<a class="nav-link font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#nosotros">Sobre Nosotros</a>
+<a class="nav-link font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#contacto">Contacto</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="hidden md:block px-6 py-2 bg-primary text-on-primary font-label-sm rounded shadow-sm hover:bg-primary-container transition-all active:scale-95 shimmer-btn" href="#contacto">
+                Solicitar Cotización
+            </a>
+<button class="md:hidden text-primary" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div class="hidden absolute top-full left-0 w-full bg-surface-container-lowest border-t border-outline-variant p-margin-mobile flex-col gap-4 shadow-lg md:hidden" id="mobile-menu">
+<a class="font-label-sm py-2 border-b border-outline-variant" href="#inicio">Inicio</a>
+<a class="font-label-sm py-2 border-b border-outline-variant" href="#servicios">Servicios</a>
+<a class="font-label-sm py-2 border-b border-outline-variant" href="#nosotros">Sobre Nosotros</a>
+<a class="font-label-sm py-2 border-b border-outline-variant" href="#contacto">Contacto</a>
+<a class="mt-4 w-full text-center py-3 bg-secondary-container text-on-secondary-container font-label-sm rounded" href="#contacto">Solicitar Cotización</a>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-[85vh] flex items-center overflow-hidden" id="inicio">
+<canvas id="hero-canvas"></canvas>
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-30 mix-blend-overlay" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9oy202P3Ku3ngvWfV5MuP3ZGElNCJj5iRc2LueLWJDghSydf9z4fuAOo8Lo7jXnv1m_WRQEYhO8mqOJjhElsZUymcHxBVA6OFZdC4HhYPf1o5bWbSaN_NIYq76QClYoQnLjse1fPegIi4b5Q_ffVyBzYPOg6BSl4zwfvB0ZR4ZjAw3PZq1knEb9zEu_Zy82Uvx77oxfG-uQab2Xy-bBn1c_4zHivAMb3tpr2Q4HnA1EOWnQVvua55Sa9umuB4EpGb71Y9rvM9Q-jw");'></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop w-full">
+<div class="max-w-2xl text-white">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container font-label-sm rounded mb-6 stagger-in" style="animation-delay: 0.1s;">Expertos en Comercio Exterior</span>
+<h1 class="font-display-lg text-white mb-6 leading-tight stagger-in" style="animation-delay: 0.3s;">Soluciones Logísticas y Aduaneras Integrales</h1>
+<p class="font-body-lg text-white/90 mb-10 max-w-lg stagger-in" style="animation-delay: 0.5s;">Conectamos su negocio con el mundo a través de un servicio de despacho aduanero y transporte internacional eficiente, seguro y puntual.</p>
+<div class="flex flex-wrap gap-4 stagger-in" style="animation-delay: 0.7s;">
+<a class="px-8 py-4 bg-secondary-container text-white font-label-sm rounded-lg hover:bg-secondary transition-all flex items-center gap-2" href="#servicios">
+                    Ver Servicios <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white font-label-sm rounded-lg hover:bg-white/20 transition-all" href="#rastreo">
+                    Rastrear Guía
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-primary py-lg relative z-10" id="estadisticas">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+<div class="text-white space-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-2">history</span>
+<div class="font-display-lg text-white" data-count="15">0</div>
+<p class="font-label-sm opacity-80 uppercase tracking-widest text-on-primary-container">Años de Trayectoria</p>
+</div>
+<div class="text-white space-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-2">groups</span>
+<div class="font-display-lg text-white" data-count="500">0</div>
+<p class="font-label-sm opacity-80 uppercase tracking-widest text-on-primary-container">Clientes Satisfechos</p>
+</div>
+<div class="text-white space-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-2">public</span>
+<div class="font-display-lg text-white" data-count="30">0</div>
+<p class="font-label-sm opacity-80 uppercase tracking-widest text-on-primary-container">Países Conectados</p>
+</div>
+<div class="text-white space-y-2">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-2">verified</span>
+<div class="font-display-lg text-white" data-count="99">0</div>
+<p class="font-label-sm opacity-80 uppercase tracking-widest text-on-primary-container">% Eficiencia Operativa</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-xl bg-surface-container-low" id="servicios">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-lg text-primary mb-4">Nuestros Servicios Especializados</h2>
+<div class="w-24 h-1.5 bg-secondary-container mx-auto"></div>
+<p class="mt-6 font-body-md text-on-surface-variant max-w-2xl mx-auto">Ofrecemos una gama completa de servicios diseñados para optimizar su cadena de suministro y garantizar el cumplimiento normativo.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-card service-card-hover p-8 rounded-xl group reveal">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white">gavel</span>
+</div>
+<h3 class="font-headline-md text-on-background mb-4">Agenciamiento de Aduana</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Expertos en trámites y desaduanaje rápido bajo las normativas vigentes del SUNAT.</p>
+<a class="text-primary font-label-sm flex items-center gap-2 group-hover:gap-4 transition-all" href="#contacto">Saber más <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+<!-- Card 2 -->
+<div class="glass-card service-card-hover p-8 rounded-xl group reveal">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white">directions_boat</span>
+</div>
+<h3 class="font-headline-md text-on-background mb-4">Transporte Marítimo</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Carga FCL y LCL con las principales líneas navieras del mundo hacia cualquier puerto.</p>
+<a class="text-primary font-label-sm flex items-center gap-2 group-hover:gap-4 transition-all" href="#contacto">Saber más <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+<!-- Card 3 -->
+<div class="glass-card service-card-hover p-8 rounded-xl group reveal">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white">flight</span>
+</div>
+<h3 class="font-headline-md text-on-background mb-4">Carga Aérea</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Velocidad y seguridad para sus envíos más críticos y mercaderías de alto valor.</p>
+<a class="text-primary font-label-sm flex items-center gap-2 group-hover:gap-4 transition-all" href="#contacto">Saber más <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+<!-- Card 4 -->
+<div class="glass-card service-card-hover p-8 rounded-xl group reveal">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white">local_shipping</span>
+</div>
+<h3 class="font-headline-md text-on-background mb-4">Transporte Terrestre</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Distribución nacional y transporte de contenedores con monitoreo GPS 24/7.</p>
+<a class="text-primary font-label-sm flex items-center gap-2 group-hover:gap-4 transition-all" href="#contacto">Saber más <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+<!-- Card 5 -->
+<div class="glass-card service-card-hover p-8 rounded-xl group reveal">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white">warehouse</span>
+</div>
+<h3 class="font-headline-md text-on-background mb-4">Almacenaje Integral</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Almacenes simples y depósitos temporales con gestión de inventarios avanzada.</p>
+<a class="text-primary font-label-sm flex items-center gap-2 group-hover:gap-4 transition-all" href="#contacto">Saber más <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+<!-- Card 6 -->
+<div class="glass-card service-card-hover p-8 rounded-xl group reveal">
+<div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white">assignment</span>
+</div>
+<h3 class="font-headline-md text-on-background mb-4">Asesoría en Aduanas</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Consultoría estratégica para optimizar costos de importación y beneficios tributarios.</p>
+<a class="text-primary font-label-sm flex items-center gap-2 group-hover:gap-4 transition-all" href="#contacto">Saber más <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-xl bg-white overflow-hidden" id="nosotros">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="flex-1 reveal">
+<div class="relative">
+<div class="w-full aspect-square rounded-2xl bg-cover bg-center shadow-2xl relative z-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5StKWmmc9lJGp69436p3LYOxLDZ3KtZaXe7F1S1aXCEE4lDx_DF9FmgdvfXFzfMkFdBc5saTYg-zbTw9lKjJOBwdqN6pnWWUYFihspD1DyM_FUv3b16KDTrQD3mBkIRlKOK4G5p09a_4yS8yhugtGMAtjr-nmaoIqRbNyTgDTkJbBBycEUFrV2y_0utXTWTRl_zR_Orx2M_a2H-qo2YBwEI-CVl8CmLC_3r0kJuGF-uKldXiSXAwZYMx_PF-P0s--vPVH2MOZUh2s");'></div>
+<div class="absolute -bottom-6 -right-6 w-48 h-48 bg-secondary-container/20 -z-10 rounded-full blur-2xl"></div>
+<div class="absolute -top-10 -left-10 w-24 h-24 border-8 border-primary/10 -z-10 rounded-full"></div>
+</div>
+</div>
+<div class="flex-1 reveal">
+<h2 class="font-headline-lg text-primary mb-6">Quiénes Somos</h2>
+<p class="font-body-lg text-on-surface mb-8">SRC Logística Aduanera S.A.C es una organización comprometida con la excelencia en el comercio exterior. Desde nuestra fundación, hemos servido como el puente estratégico para empresas peruanas que buscan expandir sus horizontes globales.</p>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h4 class="font-label-sm text-primary mb-1">Misión</h4>
+<p class="font-body-md text-on-surface-variant">Brindar soluciones logísticas personalizadas con los más altos estándares de calidad y ética profesional.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<div>
+<h4 class="font-label-sm text-primary mb-1">Visión</h4>
+<p class="font-body-md text-on-surface-variant">Ser reconocidos como el socio logístico más confiable del país, impulsando la competitividad de nuestros clientes.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-xl bg-primary text-white" id="ventajas">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-lg text-center mb-16 reveal">¿Por qué confiar en SRC?</h2>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+<div class="text-center p-6 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors reveal">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-4">verified_user</span>
+<h4 class="font-label-sm mb-2">Seguridad Total</h4>
+<p class="text-xs opacity-70">Certificaciones internacionales que avalan nuestros procesos.</p>
+</div>
+<div class="text-center p-6 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors reveal">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-4">schedule</span>
+<h4 class="font-label-sm mb-2">Puntualidad</h4>
+<p class="text-xs opacity-70">Gestión de tiempos precisa para evitar sobrecostos.</p>
+</div>
+<div class="text-center p-6 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors reveal">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-4">support_agent</span>
+<h4 class="font-label-sm mb-2">Atención 24/7</h4>
+<p class="text-xs opacity-70">Canales abiertos siempre para resolver sus dudas.</p>
+</div>
+<div class="text-center p-6 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors reveal">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-4">monitoring</span>
+<h4 class="font-label-sm mb-2">Trazabilidad</h4>
+<p class="text-xs opacity-70">Sepa exactamente dónde está su carga en todo momento.</p>
+</div>
+<div class="text-center p-6 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors reveal">
+<span class="material-symbols-outlined text-4xl text-secondary-container mb-4">savings</span>
+<h4 class="font-label-sm mb-2">Costos Óptimos</h4>
+<p class="text-xs opacity-70">Estrategias de ahorro fiscal y eficiencia operativa.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Tracking Section -->
+<section class="py-xl bg-surface-container-high relative overflow-hidden" id="rastreo">
+<div class="max-w-4xl mx-auto px-margin-mobile relative z-10 text-center">
+<h2 class="font-headline-lg text-primary mb-8 reveal">Rastree su Carga</h2>
+<div class="bg-white p-2 rounded-full shadow-lg flex items-center border-4 border-primary/10 reveal">
+<input class="flex-1 bg-transparent border-none focus:ring-0 px-6 font-body-md text-on-surface" placeholder="Ingrese su número de guía o contenedor..." type="text"/>
+<button class="px-8 py-3 bg-secondary-container text-white font-label-sm rounded-full hover:bg-secondary transition-all shimmer-btn" onclick="simulateTracking()">
+                Rastrear Ahora
+            </button>
+</div>
+<div class="mt-8 hidden p-6 bg-white rounded-xl shadow-md text-left reveal" id="tracking-result">
+<div class="flex justify-between items-center mb-6">
+<div>
+<p class="text-xs font-bold text-primary uppercase">Envío #SRC-884920</p>
+<h4 class="font-headline-md">En Tránsito</h4>
+</div>
+<span class="px-3 py-1 bg-secondary-container/10 text-secondary-container rounded-full text-xs font-bold">Llegada Estimada: 24 Oct</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<div class="flex-1 border-b border-outline-variant pb-2">
+<p class="font-label-sm">Salida de Puerto de Shanghái</p>
+<p class="text-xs text-on-surface-variant">Completado - 12 Oct, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20"></div>
+<div class="flex-1 border-b border-outline-variant pb-2">
+<p class="font-label-sm">En alta mar - Océano Pacífico</p>
+<p class="text-xs text-on-surface-variant">En curso</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-4 h-4 rounded-full bg-outline-variant"></div>
+<div class="flex-1">
+<p class="font-label-sm opacity-50">Llegada a Puerto del Callao</p>
+<p class="text-xs text-on-surface-variant opacity-50">Programado</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-xl bg-surface-container-low" id="testimonios">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-lg text-primary mb-4 uppercase">LO QUE DICEN NUESTROS CLIENTES</h2>
+<div class="w-24 h-1.5 bg-secondary-container mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Testimonial 1 -->
+<div class="glass-card p-8 rounded-xl shadow-sm reveal">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="font-body-md italic text-on-surface-variant mb-6">"El nivel de profesionalismo de SRC es incomparable. Resolvieron un problema crítico de aduanas en tiempo récord."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface">Juan Pérez</p>
+<p class="text-xs text-on-surface-variant">Importaciones Globales S.A.</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="glass-card p-8 rounded-xl shadow-sm reveal">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="font-body-md italic text-on-surface-variant mb-6">"Excelente servicio de transporte terrestre. Mis mercancías siempre llegan íntegras y a tiempo."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface">María García</p>
+<p class="text-xs text-on-surface-variant">Logística Textil E.I.R.L.</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="glass-card p-8 rounded-xl shadow-sm reveal">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="font-body-md italic text-on-surface-variant mb-6">"La asesoría legal fue fundamental para nuestra primera importación de maquinaria pesada."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface">Carlos Ruiz</p>
+<p class="text-xs text-on-surface-variant">Construcciones Perú</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 4 -->
+<div class="glass-card p-8 rounded-xl shadow-sm reveal">
+<div class="flex text-secondary-container mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="font-body-md italic text-on-surface-variant mb-6">"Su plataforma de seguimiento es muy intuitiva. Me permite planificar mejor mi distribución."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="font-label-sm text-on-surface">Elena Torres</p>
+<p class="text-xs text-on-surface-variant">Retail Moderno S.A.C.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-xl bg-surface-container-low" id="contacto">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row gap-gutter">
+<div class="w-full md:w-1/3">
+<h2 class="font-headline-lg text-primary mb-8 reveal">Contáctenos</h2>
+<div class="space-y-6 reveal">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary-container">location_on</span>
+<div>
+<p class="font-label-sm">Dirección Principal</p>
+<p class="text-on-surface-variant">Cooperativa Huancayo - El Agustino Calle Inti 390 15004</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary-container">call</span>
+<div>
+<p class="font-label-sm">Teléfono</p>
+<p class="text-on-surface-variant">+51 904 133 211</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary-container">mail</span>
+<div>
+<p class="font-label-sm">Correo Electrónico</p>
+<p class="text-on-surface-variant">contacto@srclogistica.pe</p>
+</div>
+</div>
+</div>
+<div class="mt-12 w-full h-64 rounded-xl overflow-hidden shadow-inner reveal">
+<iframe allowfullscreen="" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.873544444444!2d-77.0000000!3d-12.0400000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c60000000001%3A0x0000000000000000!2sCalle%20Inti%20390%2C%20El%20Agustino%2015004%2C%20Lima%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1715000000000!5m2!1ses!2spe" style="border: 0px;" width="100%"></iframe>
+</div>
+</div>
+<div class="w-full md:w-2/3 bg-white p-8 rounded-2xl shadow-xl reveal">
+<div class="flex border-b border-outline-variant mb-8">
+<button class="flex-1 py-4 font-label-sm text-primary border-b-2 border-primary" id="tab-general" onclick="switchTab('general')">Mensaje General</button>
+<button class="flex-1 py-4 font-label-sm text-on-surface-variant border-b-2 border-transparent" id="tab-quote" onclick="switchTab('quote')">Solicitud de Cotización</button>
+</div>
+<form class="space-y-6" id="contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm">Nombre Completo</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary p-3 transition-all duration-300" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm">Correo Corporativo</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary p-3 transition-all duration-300" required="" type="email"/>
+</div>
+</div>
+<div class="hidden grid grid-cols-1 md:grid-cols-2 gap-6" id="quote-fields">
+<div class="space-y-2">
+<label class="font-label-sm">Tipo de Servicio</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary p-3 transition-all duration-300">
+<option>Agenciamiento de Aduana</option>
+<option>Carga Marítima</option>
+<option>Carga Aérea</option>
+<option>Transporte Terrestre</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm">Peso Estimado (kg)</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary p-3 transition-all duration-300" type="number"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm">Su Mensaje</label>
+<textarea class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary p-3 transition-all duration-300" rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-primary text-white font-label-sm rounded-lg hover:bg-primary-container transition-all shimmer-btn" type="submit">
+                        Enviar Mensaje
+                    </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-xl bg-white" id="faq">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-lg text-primary mb-4">Preguntas Frecuentes</h2>
+<div class="w-24 h-1.5 bg-secondary-container mx-auto mb-6"></div>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">Resolvemos tus dudas sobre nuestros servicios logísticos y aduaneros.</p>
+</div>
+<div class="max-w-3xl mx-auto space-y-4">
+<div class="border border-outline-variant rounded-xl overflow-hidden transition-all hover:border-primary group reveal">
+<button class="w-full flex items-center justify-between p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-label-sm text-on-surface group-hover:text-primary transition-colors">¿Qué documentos necesito para importar?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300 chevron">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-on-surface-variant">Los documentos básicos incluyen la Factura Comercial, el Packing List, el Documento de Transporte (Bill of Lading o Air Waybill) y el Certificado de Origen si aplica.</p>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl overflow-hidden transition-all hover:border-primary group reveal">
+<button class="w-full flex items-center justify-between p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-label-sm text-on-surface group-hover:text-primary transition-colors">¿Cuánto tiempo toma el desaduanaje?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300 chevron">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-on-surface-variant">El tiempo promedio es de 24 a 48 horas una vez que la carga llega a puerto, dependiendo del canal asignado por SUNAT (Verde, Naranja o Rojo).</p>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl overflow-hidden transition-all hover:border-primary group reveal">
+<button class="w-full flex items-center justify-between p-6 text-left focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-label-sm text-on-surface group-hover:text-primary transition-colors">¿Ofrecen transporte nacional e internacional?</span>
+<span class="material-symbols-outlined text-primary transition-transform duration-300 chevron">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-on-surface-variant">Sí, cubrimos rutas internacionales aéreas y marítimas, así como distribución terrestre a nivel nacional en todo el Perú.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary text-white pt-xl pb-md">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-16">
+<div>
+<h3 class="font-headline-md mb-6">SRC LOGÍSTICA ADUANERA</h3>
+<p class="font-body-md opacity-70 mb-6">Su aliado estratégico en soluciones aduaneras y logísticas internacionales con más de 15 años de experiencia.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary-container transition-all" href="#contacto">
+<span class="material-symbols-outlined text-lg">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary-container transition-all" href="#inicio">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-secondary-container transition-all" href="#nosotros">
+<span class="material-symbols-outlined text-lg">work</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-sm text-secondary-container mb-6 uppercase tracking-widest">Servicios</h4>
+<ul class="space-y-3 opacity-70">
+<li><a class="hover:text-secondary-container transition-colors" href="#servicios">Agenciamiento de Aduanas</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#servicios">Transporte Internacional</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#servicios">Logística Integral</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#servicios">Asesoría Legal Aduanera</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-sm text-secondary-container mb-6 uppercase tracking-widest">Empresa</h4>
+<ul class="space-y-3 opacity-70">
+<li><a class="hover:text-secondary-container transition-colors" href="#nosotros">Sobre Nosotros</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#ventajas">Certificaciones</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#contacto">Trabaja con Nosotros</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#inicio">Blog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-sm text-secondary-container mb-6 uppercase tracking-widest">Soporte</h4>
+<ul class="space-y-3 opacity-70">
+<li><a class="hover:text-secondary-container transition-colors" href="#inicio">Términos y Condiciones</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#inicio">Política de Privacidad</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#contacto">Libro de Reclamaciones</a></li>
+<li><a class="hover:text-secondary-container transition-colors" href="#faq">Preguntas Frecuentes</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center opacity-60">
+<p class="font-label-sm">© 2024 SRC LOGÍSTICA ADUANERA. Todos los derechos reservados.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<img alt="Visa" class="h-4 grayscale brightness-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyRKG5TKZ1ONtcEoFQ9UKb9TpOeewp5jv4ubtkaHx2GOK4DR0dW8YYWDA533unQRp4CeusJnFFNLs00qqjXe3vkhumC_jnOnya9DeQDNE5vdishxKNu2ReC1scWJj5sZhEHS2se5MjeNRkScbimpiGtv5z3-5bKY6h9rKrXGmOVacy2Pts5bxzrLnEUkP90XFi4X9gRIm3RgM18pMBmTMe1vQoNnirIhJQA9Ul___yJhq7bwXpFCwqkhcTybam9k6on6Lo4iR4_doj"/>
+<img alt="Mastercard" class="h-4 grayscale brightness-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqbhpUULplG44amzopwEHhnvy_vDschpMXt0VyTexJLlamK3bMCfzJSY9uipaqU9jGwy_RPkLjfzhVO9rUBBBUQ4aC8bdRkzkO3WMAHil3TjuIP1Xf0m_2oI6uYAtessfzDePq0VHKUcUpjtoRVjUogb5sDwACKxakihN62Mtnvbz7LRAFDAXOoryYlCQdMXMlFlXLcklht0KvpHajtn2bS5bdmBpYiH8LHu7WhPSPesqziDVBFwQFpyp7tQgF-m-xyEDsTWnIqWKr"/>
+</div>
+</div>
+</div>
+</footer>
+<!-- WhatsApp Button -->
+<a class="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform z-50" href="https://wa.me/51904133211" target="_blank">
+<svg class="w-8 h-8 fill-current" viewbox="0 0 24 24"><path d="M12.031 6.172c-2.32 0-4.591 1.147-5.719 3.063-.561.954-.83 2.062-.83 3.181 0 1.258.336 2.508 1.012 3.535l-1.077 3.931 4.027-1.056c1.021.547 2.158.835 3.309.835 3.424 0 6.216-2.792 6.216-6.216 0-3.425-2.792-6.216-6.216-6.216zm3.327 8.87c-.125.35-.726.667-1.003.708-.276.04-.543.059-1.531-.326-1.16-.452-1.921-1.631-1.979-1.71-.059-.079-.475-.633-.475-1.218 0-.585.306-.871.415-.989.11-.118.238-.148.316-.148.079 0 .158.001.228.004.074.003.175-.028.273.211.099.239.336.818.366.878.03.06.05.129.01.21-.04.079-.059.13-.119.199-.06.07-.127.155-.181.214-.059.06-.123.125-.053.245.07.12.311.513.668.831.459.408.846.535.966.595.119.06.189.05.257-.02.07-.07.297-.346.376-.465.079-.118.158-.1.267-.06.108.04.692.326.811.386.118.06.198.09.227.139.03.049.03.286-.095.636z"></path></svg>
+</a>
+<!-- WebGL Background Script -->
+<script>
+    const canvas = document.getElementById('hero-canvas');
+    const gl = canvas.getContext('webgl');
+
+    if (gl) {
+        const vertexShaderSource = `
+            attribute vec2 position;
+            varying vec2 v_texCoord;
+            void main() {
+                v_texCoord = position * 0.5 + 0.5;
+                v_texCoord.y = 1.0 - v_texCoord.y;
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+
+        const fragmentShaderSource = `
+            precision highp float;
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            varying vec2 v_texCoord;
+
+            void main() {
+                vec2 uv = v_texCoord;
+                
+                // Smooth flowing deep blue gradients
+                float noise = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 2.0 + u_time * 0.3);
+                vec3 color1 = vec3(0.0, 0.239, 0.647); // #003DA5
+                vec3 color2 = vec3(0.0, 0.15, 0.4);   // Deeper blue
+                
+                vec3 finalColor = mix(color1, color2, uv.y + noise * 0.2);
+                
+                // Add a subtle "energy" shimmer matching the orange accent
+                float shimmer = smoothstep(0.48, 0.5, sin(uv.x * 10.0 - uv.y * 10.0 + u_time * 2.0));
+                finalColor += shimmer * vec3(1.0, 0.4, 0.0) * 0.05;
+                
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, vertexShaderSource));
+        gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource));
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLocation = gl.getUniformLocation(program, 'u_time');
+        const resolutionLocation = gl.getUniformLocation(program, 'u_resolution');
+
+        function render(time) {
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform1f(timeLocation, time * 0.001);
+            gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+    }
+</script>
+<!-- Interactions Script -->
+<script>
+    // Scroll reveal animation with IntersectionObserver
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Count-up animation
+    function animateCounters() {
+        const counters = document.querySelectorAll('[data-count]');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-count'));
+            let count = 0;
+            const duration = 2000;
+            const startTime = performance.now();
+
+            const updateCount = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                
+                count = Math.floor(easedProgress * target);
+                counter.innerText = count + (target > 90 && target < 101 ? '%' : '+');
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCount);
+                } else {
+                    counter.innerText = target + (target > 90 && target < 101 ? '%' : '+');
+                }
+            };
+            requestAnimationFrame(updateCount);
+        });
+    }
+
+    const statsSection = document.getElementById('estadisticas');
+    const statsObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            animateCounters();
+            statsObserver.unobserve(statsSection);
+        }
+    }, { threshold: 0.5 });
+    statsObserver.observe(statsSection);
+
+    // FAQ Toggle
+    function toggleFaq(btn) {
+        const content = btn.nextElementSibling;
+        const icon = btn.querySelector('.chevron');
+        const isOpen = !content.classList.contains('hidden');
+        
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.chevron').forEach(i => i.style.transform = 'rotate(0deg)');
+        
+        if (!isOpen) {
+            content.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+        }
+    }
+
+    // Header shrink and Navigation
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (window.scrollY > 50) {
+            header.classList.add('py-1', 'bg-white/95', 'backdrop-blur-md');
+            header.classList.remove('py-4');
+        } else {
+            header.classList.add('py-4');
+            header.classList.remove('py-1', 'bg-white/95', 'backdrop-blur-md');
+        }
+        
+        let current = "";
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+        sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 150) {
+                current = section.getAttribute("id");
+            }
+        });
+        navLinks.forEach((link) => {
+            link.classList.remove("active-nav");
+            if (link.getAttribute("href").substring(1) === current) {
+                link.classList.add("active-nav");
+            }
+        });
+    });
+
+    // Tracking Simulation
+    function simulateTracking() {
+        const result = document.getElementById('tracking-result');
+        result.classList.remove('hidden');
+        setTimeout(() => result.classList.add('active'), 50);
+    }
+
+    // Tab Switch
+    function switchTab(type) {
+        const quoteFields = document.getElementById('quote-fields');
+        const tabGeneral = document.getElementById('tab-general');
+        const tabQuote = document.getElementById('tab-quote');
+        if (type === 'quote') {
+            quoteFields.classList.remove('hidden');
+            tabQuote.classList.add('text-primary', 'border-primary');
+            tabQuote.classList.remove('text-on-surface-variant', 'border-transparent');
+            tabGeneral.classList.remove('text-primary', 'border-primary');
+            tabGeneral.classList.add('text-on-surface-variant', 'border-transparent');
+        } else {
+            quoteFields.classList.add('hidden');
+            tabGeneral.classList.add('text-primary', 'border-primary');
+            tabGeneral.classList.remove('text-on-surface-variant', 'border-transparent');
+            tabQuote.classList.remove('text-primary', 'border-primary');
+            tabQuote.classList.add('text-on-surface-variant', 'border-transparent');
+        }
+    }
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+        document.getElementById('mobile-menu').classList.toggle('flex');
+    });
+</script>
+</body></html>
